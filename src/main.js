@@ -11,8 +11,17 @@ const titles = {
   connect: "Connect · Gavin Han",
 };
 
+function siteBase() {
+  return import.meta.env.BASE_URL.replace(/\/$/, "");
+}
+
 function currentPath() {
-  return location.pathname.replace(/\/+$/, "") || "/";
+  const base = siteBase();
+  let path = location.pathname;
+  if (base && (path === base || path.startsWith(`${base}/`))) {
+    path = path.slice(base.length) || "/";
+  }
+  return path.replace(/\/+$/, "") || "/";
 }
 
 function studyIdFromPath(path = currentPath()) {
@@ -71,6 +80,10 @@ function applyRoute() {
 
 function goTo(href) {
   const url = new URL(href, location.origin);
+  const base = siteBase();
+  if (base && url.origin === location.origin && url.pathname !== base && !url.pathname.startsWith(`${base}/`)) {
+    url.pathname = `${base}${url.pathname}`;
+  }
   const next = url.pathname + url.hash;
   const now = location.pathname + location.hash;
   if (next === now) {
