@@ -10,7 +10,9 @@ export const studies = {
       { label: "TEAM", value: "Eren Nova Kim\nGavin Han\nKailee Kaocharoen\nBranson Wong" },
       { label: "ORG", value: "Mockup (Design @ UCI) & Roblox" },
     ],
-    prototype: "https://www.figma.com/design/JeybKMXQzjSJHRAEHKY0Da/Final-Prototype",
+    prototype:
+      "https://www.figma.com/proto/JeybKMXQzjSJHRAEHKY0Da/Final-Prototype?node-id=1260-88540&t=FxTz1QGjekIwIYIe-1&scaling=min-zoom&content-scaling=fixed&page-id=342%3A804&starting-point-node-id=1260%3A88365&show-proto-sidebar=1",
+    caseStudy: "https://www.figma.com/deck/k2nYnA0d0VVPbJFI8S7zVy",
     prev: { id: "cosi", label: "<  COSI" },
     next: { id: "meep", label: "MEEP  >" },
     product: [],
@@ -37,8 +39,17 @@ export const studies = {
         type: "prose",
         html: "The work is the platform for players, not the games. Games stay as placeholders. Create, Studio, chat, and settings are out of scope.",
       },
+      {
+        type: "links",
+        items: [
+          {
+            href: "https://www.figma.com/proto/hWRzzC2bzEQfczJm7eQkBl/Gameboard-Platform?node-id=230-849&p=f&t=OdyMcIalabOy03k4-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=230%3A650",
+            label: "SEE THE ORIGINAL PLATFORM  ↗",
+          },
+        ],
+      },
       { type: "divider", label: "TRAILER" },
-      { type: "clip", src: "/studies/living-trailer.mp4" },
+      { type: "clip", src: "/studies/living-trailer.mp4", poster: "/studies/living-trailer.jpg" },
       { type: "divider", label: "PROBLEM" },
       { type: "heading", text: "Users are not returning to Gameboard." },
       {
@@ -87,13 +98,13 @@ export const studies = {
         type: "prose",
         html: "A group can start from a template, with widgets already chosen for a goal, or from a blank room. They name it and invite friends directly, or with a link. Inside, they add and swap widgets until the room matches how they actually play. The set is built around shared activity, so it can fit a casual group or a competitive one.",
       },
-      { type: "clip", src: "/studies/living-build.mp4" },
+      { type: "clip", src: "/studies/living-build.mp4", poster: "/studies/living-build.jpg" },
       { type: "heading", text: "The couch" },
       {
         type: "prose",
         html: "The couch is the center of the room. It shows who is online and what they are doing. Joining it drops the group into a call where they can browse and play together. It is a lobby, and every living room is built on it.",
       },
-      { type: "clip", src: "/studies/living-couch.mp4" },
+      { type: "clip", src: "/studies/living-couch.mp4", poster: "/studies/living-couch.jpg" },
       { type: "heading", text: "How did we know buildable living rooms would work?" },
       {
         type: "prose",
@@ -122,7 +133,7 @@ export const studies = {
         type: "prose",
         html: "The rest of the room fills itself in. Achievements record progress as people play, and friends can react or comment. The clip library collects highlights and shared moments on its own. The bulletin board holds clips, screenshots, and notes that show up from play, not from a post. Friends can see them, react, and leave a comment.",
       },
-      { type: "clip", src: "/studies/living-widgets.mp4" },
+      { type: "clip", src: "/studies/living-widgets.mp4", poster: "/studies/living-widgets.jpg" },
       { type: "heading", text: "Why minimize user input?" },
       {
         type: "prose",
@@ -148,7 +159,7 @@ export const studies = {
         type: "prose",
         html: "Getting back into a game stays short on purpose. From a friend's status, play is two clicks away. Every widget is built to return to a game in one or two clicks, so the room never becomes a place you browse instead of play.",
       },
-      { type: "clip", src: "/studies/living-launch.mp4" },
+      { type: "clip", src: "/studies/living-launch.mp4", poster: "/studies/living-launch.jpg" },
       { type: "heading", text: "Why focus on gameplay?" },
       {
         type: "prose",
@@ -172,7 +183,7 @@ export const studies = {
         type: "prose",
         html: "After that, the widgets can be overwhelming. Task cards stay tucked in Get Started. Opening one reveals a tooltip toward a next step, without taking over the room. Themes are one of those steps. A group can pick a preset, choose a color, or upload an image.",
       },
-      { type: "clip", src: "/studies/living-onboarding.mp4" },
+      { type: "clip", src: "/studies/living-onboarding.mp4", poster: "/studies/living-onboarding.jpg" },
       { type: "divider", label: "USER TESTING" },
       { type: "heading", text: "User Testing" },
       {

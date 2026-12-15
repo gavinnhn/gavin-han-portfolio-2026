@@ -152,7 +152,17 @@ function renderBlock(block, study) {
   if (block.type === "heading") return `<h3 class="heading">${block.text}</h3>`;
   if (block.type === "prose") return `<p class="story">${block.html}</p>`;
   if (block.type === "clip") {
-    return `<div class="media"><video src="${block.src}" muted loop playsinline autoplay preload="metadata"></video></div>`;
+    const poster = block.poster ? ` poster="${block.poster}"` : "";
+    return `<div class="media"><video src="${block.src}"${poster} muted loop playsinline preload="metadata"></video></div>`;
+  }
+  if (block.type === "links") {
+    const links = block.items
+      .map(
+        (item) =>
+          `<a class="proto-btn" href="${item.href}" target="_blank" rel="noopener noreferrer">${item.label}</a>`
+      )
+      .join("");
+    return `<div class="proto-wrap">${links}</div>`;
   }
   if (block.type === "product") return renderProduct(study);
   if (block.type === "demo") {
@@ -292,6 +302,7 @@ function renderStudy(id) {
     <div class="meta-row">${meta}</div>
     <div class="proto-wrap">
       <a class="proto-btn" href="${study.prototype}" target="_blank" rel="noopener noreferrer">VIEW THE PROTOTYPE  ↗</a>
+      ${study.caseStudy ? `<a class="proto-btn" href="${study.caseStudy}" target="_blank" rel="noopener noreferrer">VIEW THE CASE STUDY  ↗</a>` : ""}
       <a class="proto-btn" href="#product">JUMP TO THE PRODUCT</a>
     </div>
     ${study.blocks.map((block) => renderBlock(block, study)).join("")}
@@ -401,7 +412,16 @@ function showStudy(id) {
       video.addEventListener("loadedmetadata", applyRate, { once: true });
     }
     if (video.hasAttribute("controls")) return;
-    video.play().catch(() => {});
+    const playWhenVisible = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        });
+      },
+      { threshold: 0.15 },
+    );
+    playWhenVisible.observe(video);
   });
 }
 
