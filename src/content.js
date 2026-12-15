@@ -12,7 +12,6 @@ export const studies = {
     ],
     prototype:
       "https://www.figma.com/proto/JeybKMXQzjSJHRAEHKY0Da/Final-Prototype?node-id=1260-88540&t=FxTz1QGjekIwIYIe-1&scaling=min-zoom&content-scaling=fixed&page-id=342%3A804&starting-point-node-id=1260%3A88365&show-proto-sidebar=1",
-    caseStudy: "https://www.figma.com/deck/k2nYnA0d0VVPbJFI8S7zVy",
     prev: { id: "cosi", label: "<  COSI" },
     next: { id: "meep", label: "MEEP  >" },
     product: [],

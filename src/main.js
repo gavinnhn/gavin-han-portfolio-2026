@@ -302,7 +302,6 @@ function renderStudy(id) {
     <div class="meta-row">${meta}</div>
     <div class="proto-wrap">
       <a class="proto-btn" href="${study.prototype}" target="_blank" rel="noopener noreferrer">VIEW THE PROTOTYPE  ↗</a>
-      ${study.caseStudy ? `<a class="proto-btn" href="${study.caseStudy}" target="_blank" rel="noopener noreferrer">VIEW THE CASE STUDY  ↗</a>` : ""}
       <a class="proto-btn" href="#product">JUMP TO THE PRODUCT</a>
     </div>
     ${study.blocks.map((block) => renderBlock(block, study)).join("")}
