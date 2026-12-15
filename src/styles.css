@@ -453,6 +453,15 @@ a {
   background: #111;
 }
 
+.card-static {
+  cursor: default;
+}
+
+.thumb-icon img {
+  object-fit: contain;
+  padding: 7%;
+}
+
 .thumb img,
 .thumb-clip {
   position: absolute;

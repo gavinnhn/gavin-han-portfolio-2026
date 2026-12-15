@@ -25,7 +25,7 @@ function currentPath() {
 }
 
 function studyIdFromPath(path = currentPath()) {
-  const match = path.match(/^\/work\/(meep|memento|cosi)$/);
+  const match = path.match(/^\/work\/(living-rooms|meep|memento|cosi)$/);
   return match ? match[1] : null;
 }
 
@@ -94,8 +94,8 @@ function goTo(href) {
   applyRoute();
 }
 
-function divider(label) {
-  return `<div class="divider" aria-hidden="true"><span class="divider-rule"></span><span class="divider-label">${label}</span><span class="divider-rule"></span></div>`;
+function divider(label, id) {
+  return `<div class="divider"${id ? ` id="${id}"` : ""} aria-hidden="true"><span class="divider-rule"></span><span class="divider-label">${label}</span><span class="divider-rule"></span></div>`;
 }
 
 function iphone17(src) {
@@ -148,8 +148,12 @@ function renderProduct(study) {
 }
 
 function renderBlock(block, study) {
-  if (block.type === "divider") return divider(block.label);
+  if (block.type === "divider") return divider(block.label, block.id);
+  if (block.type === "heading") return `<h3 class="heading">${block.text}</h3>`;
   if (block.type === "prose") return `<p class="story">${block.html}</p>`;
+  if (block.type === "clip") {
+    return `<div class="media"><video src="${block.src}" muted loop playsinline autoplay preload="metadata"></video></div>`;
+  }
   if (block.type === "product") return renderProduct(study);
   if (block.type === "demo") {
     return `<figure class="figure">
